@@ -189,6 +189,12 @@ def thumb(name):
 
 
 # ---------------------------------------------------------------- sayfa
+def surum(rel):
+    """Dosya içeriğinin kısa karması: değişince adres değişir, eski önbellek kullanılmaz."""
+    with open(os.path.join(ROOT, "assets", rel), "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()[:10]
+
+
 def page(title, content, path, description=None, image=None, body_class=""):
     full = title if title == SITE["başlık"] else f"{title} · {SITE['başlık']}"
     nav = [("/", "Şiirler"), ("/sairler/", "Şairler"), ("/arsiv/", "Arşiv"), ("/iletisim/", "Şiir Gönder")]
@@ -207,6 +213,8 @@ def page(title, content, path, description=None, image=None, body_class=""):
         "body_class": body_class,
         "year": str(dt.date.today().year),
         "author": esc(SITE["yazar"]),
+        "v_css": surum("css/style.css"),
+        "v_js": surum("js/site.js"),
     }
     out = LAYOUT
     if not image:
