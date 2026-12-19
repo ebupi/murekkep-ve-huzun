@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{og_image}}">
+<meta name="theme-color" content="#f08a2c">
+<link rel="icon" id="ikon" href="{{base}}/img/favicon-gunes.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{{site}}" href="{{base}}/feed.xml">
+<script>
+  // Tema, sayfa çizilmeden önce uygulanır (yanıp sönme olmasın)
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("tema"); } catch (e) {}
+    document.documentElement.dataset.theme = t || "light";
+    if (t === "dark") document.getElementById("ikon").href = "{{base}}/img/favicon-ay.svg";
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="{{base}}/css/style.css">
+</head>
+<body class="{{body_class}}" data-base="{{base}}">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust-serit">
+  <div class="logo">
+    <button type="button" class="tema" id="tema" aria-label="Gece moduna geç" title="Gündüz / gece">
+      <svg class="logo-gunes" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></svg>
+      <svg class="logo-ay" viewBox="0 0 32 32" aria-hidden="true"><path class="hilal" d="M14.1 7.04A10 10 0 1 0 24.63 19.68A8.5 8.5 0 0 1 14.1 7.04Z"/><path class="yildiz" d="M25.4 3.2v5.6M23 4.6l4.8 2.8M23 7.4l4.8-2.8"/></svg>
+    </button>
+    <a href="{{base}}/" aria-label="{{site}} ana sayfa">{{site}}</a>
+  </div>
+  <nav class="menu" aria-label="Ana menü">{{nav}}</nav>
+  <div class="araclar">
+    <button type="button" class="ara-ac" id="ara-ac" aria-label="Şiirlerde ara">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="icerik">
+{{content}}
+</main>
+
+<footer class="alt band">
+  <p class="imza">Mürekkep ve Hüzün</p>
+  <p>Şiirler şairlerinindir; burada yalnızca sevilip saklanırlar. Derleyen: {{author}} · {{year}}</p>
+  <p><a href="{{base}}/feed.xml">RSS</a> · <a href="{{base}}/arsiv/">Arşiv</a> · <a href="{{base}}/iletisim/">Şiir gönder</a></p>
+</footer>
+
+<dialog class="ara-kutu" id="ara-kutu" aria-label="Arama">
+  <form method="dialog" class="ara-form" role="search">
+    <label for="ara-girdi">Bir dize, bir şair ya da bir kelime</label>
+    <input id="ara-girdi" type="search" autocomplete="off" placeholder="örneğin: yağmur, Necip Fazıl, eylül">
+    <button type="submit" class="kapat" aria-label="Aramayı kapat">✕</button>
+  </form>
+  <ol id="ara-sonuc" class="ara-sonuc" aria-live="polite"></ol>
+</dialog>
+
+<script src="{{base}}/js/site.js" defer></script>
+</body>
+</html>

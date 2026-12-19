@@ -1,0 +1,82 @@
+<svg class="hokka" viewBox="0 0 560 500" role="img" aria-label="Mum ışığında mürekkep hokkası, tüy kalem ve mektuplar">
+  <defs>
+    <radialGradient id="h-isik" cx="0.62" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="var(--isik)" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="var(--isik)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="h-cam" x1="0" x2="1">
+      <stop offset="0" stop-color="var(--cam-1)"/>
+      <stop offset="1" stop-color="var(--cam-2)"/>
+    </linearGradient>
+    <linearGradient id="h-mum" x1="0" x2="1">
+      <stop offset="0" stop-color="var(--mum-1)"/>
+      <stop offset="1" stop-color="var(--mum-2)"/>
+    </linearGradient>
+    <linearGradient id="h-alev" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#f6b445"/>
+      <stop offset="1" stop-color="#fff3c4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- arka ışık -->
+  <ellipse cx="350" cy="150" rx="260" ry="210" fill="url(#h-isik)" class="h-hale"/>
+
+  <!-- masa gölgesi -->
+  <ellipse cx="280" cy="452" rx="250" ry="26" fill="var(--golge)"/>
+
+  <!-- mektup yığını -->
+  <g transform="rotate(-7 170 400)">
+    <rect x="40" y="360" width="260" height="70" rx="3" fill="var(--kagit-3)"/>
+    <rect x="46" y="350" width="256" height="70" rx="3" fill="var(--kagit-2)"/>
+    <path d="M50 352h250l-125 52Z" fill="var(--kagit-3)" opacity=".7"/>
+    <circle cx="176" cy="392" r="13" fill="var(--muhur)"/>
+    <circle cx="176" cy="392" r="7" fill="none" stroke="var(--muhur-acik)" stroke-width="2"/>
+  </g>
+  <!-- açık sayfa -->
+  <g transform="rotate(5 300 410)">
+    <path d="M200 372h230l6 72H192Z" fill="var(--kagit-1)"/>
+    <path d="M200 372h230l6 72H192Z" fill="none" stroke="var(--kagit-cizgi)" stroke-width="1"/>
+    <g stroke="var(--yazi-izi)" stroke-width="2.2" stroke-linecap="round" fill="none" class="h-yazi">
+      <path d="M216 390c18-6 34 4 52-2s30 3 48-1 26 2 40 0"/>
+      <path d="M214 404c22-4 40 3 60-1s36 4 58 0"/>
+      <path d="M214 418c16-5 30 3 46-1s26 2 42 0 24 3 36 0"/>
+      <path d="M216 432c20-3 34 2 50-1"/>
+    </g>
+  </g>
+
+  <!-- mum -->
+  <g class="h-mumg">
+    <ellipse cx="430" cy="440" rx="58" ry="12" fill="var(--maden-2)"/>
+    <path d="M378 432c0-8 104-8 104 0v8c0 6-104 6-104 0Z" fill="var(--maden-1)"/>
+    <rect x="408" y="232" width="44" height="200" rx="5" fill="url(#h-mum)"/>
+    <path d="M408 244c6 10 2 26 8 34 4 6 6-12 6-34Z" fill="var(--mum-akinti)"/>
+    <path d="M430 232v-14" stroke="var(--fitil)" stroke-width="3"/>
+    <path class="alev" d="M430 158c14 22 20 34 20 46a20 20 0 0 1-40 0c0-12 6-24 20-46Z" fill="url(#h-alev)"/>
+    <path class="alev" d="M430 186c6 10 9 16 9 22a9 9 0 0 1-18 0c0-6 3-12 9-22Z" fill="#fffaf0"/>
+  </g>
+
+  <!-- hokka -->
+  <g>
+    <path d="M232 300c-46 0-74 20-74 58v42c0 20 34 34 74 34s74-14 74-34v-42c0-38-28-58-74-58Z" fill="url(#h-cam)"/>
+    <path d="M176 352c0-22 20-36 56-36s56 14 56 36v30c0 14-24 24-56 24s-56-10-56-24Z" fill="var(--murekkep)" opacity=".92"/>
+    <path d="M186 338c8-14 22-20 34-22" stroke="var(--parilti)" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/>
+    <rect x="204" y="270" width="56" height="36" rx="6" fill="var(--cam-2)"/>
+    <ellipse cx="232" cy="270" rx="28" ry="8" fill="var(--murekkep)"/>
+  </g>
+
+  <!-- tüy kalem -->
+  <g class="h-tuy">
+    <path d="M226 276C250 170 318 70 420 22c-14 46-40 92-74 130-28 32-66 72-116 128Z" fill="var(--tuy-1)"/>
+    <path d="M226 276C268 196 330 112 420 22" stroke="var(--tuy-2)" stroke-width="3" fill="none"/>
+    <g stroke="var(--tuy-2)" stroke-width="1.4" opacity=".55" fill="none">
+      <path d="M262 214l38 -10"/><path d="M284 180l42 -12"/><path d="M308 146l42 -14"/>
+      <path d="M334 112l40 -14"/><path d="M360 82l36 -14"/><path d="M256 196l-6 -40"/>
+      <path d="M280 160l-4 -42"/><path d="M306 126l0 -40"/><path d="M334 94l2 -34"/>
+    </g>
+    <path d="M226 276l-6 16 10-10Z" fill="var(--murekkep)"/>
+  </g>
+
+  <!-- mürekkep damlaları -->
+  <circle cx="318" cy="452" r="6" fill="var(--murekkep)" class="damla"/>
+  <circle cx="334" cy="460" r="3" fill="var(--murekkep)" class="damla"/>
+</svg>
