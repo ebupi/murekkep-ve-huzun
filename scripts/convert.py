@@ -46,7 +46,7 @@ def slugify(text):
 
 
 def optimize(src, dest_dir, stem):
-    """Görseli web için küçültür (macOS `sips`). Ana görsel 1600px, kart küçüğü 720px.
+    """Görseli web için küçültür (macOS `sips`). Ana görsel 1400px, kart küçüğü 560px (bkz. scripts/gorseller.py).
     sips yoksa dosya olduğu gibi kopyalanır. Dönüş: ana dosyanın adı."""
     import subprocess
     ext = os.path.splitext(src)[1].lower()
@@ -57,10 +57,10 @@ def optimize(src, dest_dir, stem):
     alpha = "hasAlpha: yes" in subprocess.run(["sips", "-g", "hasAlpha", src],
                                                capture_output=True, text=True).stdout
     fmt, out_ext = ("png", ".png") if alpha else ("jpeg", ".jpg")
-    for suffix, size in (("", 1600), ("-k", 720)):
+    for suffix, size, q in (("", 1400, "70"), ("-k", 560, "62")):
         dest = os.path.join(dest_dir, stem + suffix + out_ext)
         subprocess.run(["sips", "-Z", str(size), "-s", "format", fmt,
-                        *(["-s", "formatOptions", "78"] if fmt == "jpeg" else []),
+                        *(["-s", "formatOptions", q] if fmt == "jpeg" else []),
                         src, "--out", dest], capture_output=True, check=True)
     return stem + out_ext
 

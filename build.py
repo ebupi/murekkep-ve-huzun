@@ -226,8 +226,8 @@ def with_csp(doc):
     policy = "; ".join([
         "default-src 'self'",
         "script-src 'self' " + " ".join(hashes),
-        "style-src 'self' https://fonts.googleapis.com",
-        "font-src https://fonts.gstatic.com",
+        "style-src 'self'",
+        "font-src 'self'",
         "img-src 'self' https://i.ytimg.com data:",
         "media-src 'self'",
         "frame-src https://www.youtube-nocookie.com",
