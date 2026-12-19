@@ -8,7 +8,9 @@ Kullanım:
 Bağımlılık yok: yalnızca Python 3.8+ standart kütüphanesi.
 İçerik: content/siirler/*.siir   Şablon: templates/layout.html   Ayarlar: site.json
 """
+import base64
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -44,6 +46,12 @@ def tarih_yaz(d):
 
 
 # ---------------------------------------------------------------- okuma
+def safe_url(u):
+    """Yalnızca http(s) bağlantılarına izin ver (javascript: vb. engellenir)."""
+    u = (u or "").strip()
+    return u if re.match(r"https?://", u, re.I) else ""
+
+
 def read_poem(path):
     raw = open(path, encoding="utf-8").read()
     m = re.match(r"---\n(.*?)\n---\n?(.*)", raw, re.S)
@@ -70,8 +78,8 @@ def read_poem(path):
         "tarih": d,
         "şair": meta.get("şair", ""),
         "kapak": meta.get("kapak", ""),
-        "kapak_bağlantı": meta.get("kapak-bağlantı", ""),
-        "müzik": [x for x in meta["müzik"] if x["adres"]],
+        "kapak_bağlantı": safe_url(meta.get("kapak-bağlantı", "")),
+        "müzik": [dict(x, adres=safe_url(x["adres"])) for x in meta["müzik"] if safe_url(x["adres"])],
         "etiketler": tags,
         "eski": meta.get("eski-adres", ""),
         "yazı": meta.get("yazı", ""),
@@ -151,8 +159,8 @@ def render_body(text):
                 arg, _, link = [x.strip() for x in arg.partition("|")]
                 if kind == "görsel":
                     img = f'<img src="{url("/medya/" + esc(arg))}" alt="" loading="lazy">'
-                    if link:
-                        img = f'<a href="{esc(link)}" target="_blank" rel="noopener">{img}</a>'
+                    if safe_url(link):
+                        img = f'<a href="{esc(safe_url(link))}" target="_blank" rel="noopener">{img}</a>'
                     out.append(f'<figure class="foto">{img}</figure>')
                 elif kind == "video":
                     out.append(f'<figure class="video"><video controls preload="metadata" playsinline '
@@ -205,7 +213,32 @@ def page(title, content, path, description=None, image=None, body_class=""):
         out = re.sub(r"\s*<meta property=\"og:image\"[^>]*>", "", out)
     for k, v in rep.items():
         out = out.replace("{{" + k + "}}", v)
-    return out
+    return with_csp(out)
+
+
+def with_csp(doc):
+    """İçerik Güvenlik Politikası: sayfa yalnızca bilinen kaynaklardan kod/stil yükleyebilir.
+    Satır içi tema betiği, karması (sha256) ile izinlidir."""
+    hashes = []
+    for code in re.findall(r"<script>(.*?)</script>", doc, re.S):
+        digest = base64.b64encode(hashlib.sha256(code.encode("utf-8")).digest()).decode()
+        hashes.append(f"'sha256-{digest}'")
+    policy = "; ".join([
+        "default-src 'self'",
+        "script-src 'self' " + " ".join(hashes),
+        "style-src 'self' https://fonts.googleapis.com",
+        "font-src https://fonts.gstatic.com",
+        "img-src 'self' https://i.ytimg.com data:",
+        "media-src 'self'",
+        "frame-src https://www.youtube-nocookie.com",
+        "connect-src 'self' https://formspree.io",
+        "form-action https://formspree.io",
+        "base-uri 'self'",
+        "object-src 'none'",
+    ])
+    meta = (f'<meta http-equiv="Content-Security-Policy" content="{policy}">\n'
+            '<meta name="referrer" content="strict-origin-when-cross-origin">\n')
+    return doc.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + meta, 1)
 
 
 def write(path, text):
