@@ -360,6 +360,7 @@ def build_contact():
   <label for="f-ad">Adın</label><input id="f-ad" name="ad" required autocomplete="name">
   <label for="f-eposta">E-posta adresin</label><input id="f-eposta" name="email" type="email" required autocomplete="email">
   <label for="f-mesaj">Mektubun ya da şiirin</label><textarea id="f-mesaj" name="mesaj" rows="9" required></textarea>
+  <input type="hidden" name="_subject" value="Mürekkep ve Hüzün · yeni şiir">
   <input type="text" name="_gotcha" class="gizli" tabindex="-1" autocomplete="off">
   <button type="submit">Gönder</button>
   <p class="durum" id="f-durum" role="status"></p>
